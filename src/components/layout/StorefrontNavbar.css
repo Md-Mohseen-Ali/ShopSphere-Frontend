@@ -1,0 +1,245 @@
+
+.storefront-header {
+  position: sticky;
+  z-index: 100;
+
+  top: 0;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.065);
+
+  background:
+    rgba(6, 7, 11, 0.72);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.navbar-inner {
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-left: 24px;
+}
+
+.desktop-nav a {
+  padding: 9px 13px;
+
+  border-radius: 10px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: var(--text);
+
+  background:
+    rgba(255, 255, 255, 0.055);
+}
+
+.navbar-actions {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nav-icon {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  color: var(--text-secondary);
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.nav-icon:hover {
+  color: var(--text);
+
+  border-color: var(--border);
+
+  background: var(--surface);
+}
+
+.nav-count {
+  position: absolute;
+
+  top: -3px;
+  right: -3px;
+
+  min-width: 18px;
+  height: 18px;
+
+  display: grid;
+  place-items: center;
+
+  padding-inline: 4px;
+
+  border: 2px solid var(--bg);
+
+  border-radius: 999px;
+
+  background: var(--primary);
+
+  color: white;
+
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.account-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-left: 5px;
+
+  padding: 6px 10px 6px 7px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--surface);
+}
+
+.account-icon {
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(139, 92, 246, 0.3),
+      rgba(34, 211, 238, 0.12)
+    );
+}
+
+.account-copy {
+  display: grid;
+
+  min-width: 72px;
+}
+
+.account-copy small {
+  color: var(--text-muted);
+
+  font-size: 0.65rem;
+}
+
+.account-copy strong {
+  max-width: 110px;
+
+  overflow: hidden;
+
+  font-size: 0.8rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-menu-button {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  place-items: center;
+
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  background: var(--surface);
+
+  color: var(--text);
+}
+
+.mobile-nav {
+  display: none;
+
+  border-width: 1px 0 0;
+}
+
+.mobile-nav nav {
+  display: grid;
+
+  padding-top: 12px;
+  padding-bottom: 18px;
+}
+
+.mobile-nav a {
+  padding: 14px 4px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.06);
+
+  color: var(--text-secondary);
+
+  font-weight: 600;
+}
+
+.mobile-nav a.active {
+  color: var(--primary-light);
+}
+
+@media (max-width: 900px) {
+  .desktop-nav,
+  .desktop-account {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: grid;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+}
+
+@media (max-width: 520px) {
+  .navbar-inner {
+    height: 68px;
+  }
+
+  .desktop-action {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 4px;
+  }
+}

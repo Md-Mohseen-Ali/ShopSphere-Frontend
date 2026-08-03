@@ -1,0 +1,436 @@
+
+/* =========================
+   PAGE
+========================= */
+
+.admin-customers-page {
+  width: 100%;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-customers-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 30px;
+}
+
+.admin-customers-header > div > span {
+  color: var(--primary-light);
+
+  font-size: 0.6rem;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.admin-customers-header h1 {
+  margin: 8px 0 0;
+
+  font-family: var(--font-display);
+
+  font-size:
+    clamp(2.8rem, 6vw, 5rem);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.055em;
+}
+
+.admin-customers-header p {
+  margin-top: 14px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.78rem;
+}
+
+
+/* =========================
+   REFRESH
+========================= */
+
+.admin-customers-refresh {
+  min-height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-size: 0.7rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.admin-customers-refresh:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  background: var(--surface-strong);
+}
+
+.admin-customers-refresh:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.55;
+}
+
+
+/* =========================
+   MESSAGES
+========================= */
+
+.admin-customers-success,
+.admin-customers-error {
+  margin-bottom: 18px;
+
+  padding: 12px 14px;
+
+  border-radius: 10px;
+
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.admin-customers-success {
+  border: 1px solid
+    rgba(34, 197, 94, 0.2);
+
+  background:
+    rgba(34, 197, 94, 0.07);
+
+  color: #22c55e;
+}
+
+.admin-customers-error {
+  border: 1px solid
+    rgba(239, 68, 68, 0.2);
+
+  background:
+    rgba(239, 68, 68, 0.07);
+
+  color: #ef4444;
+}
+
+
+/* =========================
+   LIST
+========================= */
+
+.admin-customers-list {
+  display: grid;
+
+  gap: 14px;
+}
+
+
+/* =========================
+   CUSTOMER CARD
+========================= */
+
+.admin-customer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  padding: 21px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+}
+
+.admin-customer-info {
+  min-width: 0;
+
+  flex: 1;
+}
+
+
+/* =========================
+   CUSTOMER HEADING
+========================= */
+
+.admin-customer-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.admin-customer-id {
+  color: var(--primary-light);
+
+  font-size: 0.58rem;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+}
+
+.admin-customer-heading h2 {
+  margin: 6px 0 0;
+
+  font-family: var(--font-display);
+
+  font-size: 1.15rem;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.admin-customer-status {
+  flex-shrink: 0;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  font-size: 0.61rem;
+  font-weight: 800;
+}
+
+.customer-active {
+  border: 1px solid
+    rgba(34, 197, 94, 0.2);
+
+  background:
+    rgba(34, 197, 94, 0.08);
+
+  color: #22c55e;
+}
+
+.customer-blocked {
+  border: 1px solid
+    rgba(239, 68, 68, 0.2);
+
+  background:
+    rgba(239, 68, 68, 0.08);
+
+  color: #ef4444;
+}
+
+
+/* =========================
+   DETAILS
+========================= */
+
+.admin-customer-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.admin-customer-details > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 11px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.015);
+}
+
+.admin-customer-details span {
+  color: var(--text-secondary);
+
+  font-size: 0.61rem;
+}
+
+.admin-customer-details strong {
+  overflow: hidden;
+
+  color: var(--text);
+
+  font-size: 0.68rem;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* =========================
+   ACTIONS
+========================= */
+
+.admin-customer-actions {
+  flex-shrink: 0;
+}
+
+.admin-customer-block,
+.admin-customer-unblock {
+  min-height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 13px;
+
+  border-radius: 9px;
+
+  font-size: 0.68rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.admin-customer-block {
+  border: 1px solid
+    rgba(239, 68, 68, 0.3);
+
+  background:
+    rgba(239, 68, 68, 0.08);
+
+  color: #ef4444;
+}
+
+.admin-customer-block:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  border-color:
+    rgba(239, 68, 68, 0.55);
+
+  background:
+    rgba(239, 68, 68, 0.14);
+}
+
+.admin-customer-unblock {
+  border: 1px solid
+    rgba(34, 197, 94, 0.3);
+
+  background:
+    rgba(34, 197, 94, 0.08);
+
+  color: #22c55e;
+}
+
+.admin-customer-unblock:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  border-color:
+    rgba(34, 197, 94, 0.55);
+
+  background:
+    rgba(34, 197, 94, 0.14);
+}
+
+.admin-customer-block:disabled,
+.admin-customer-unblock:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.5;
+}
+
+
+/* =========================
+   EMPTY / LOADING
+========================= */
+
+.admin-customers-empty {
+  min-height: 220px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+  .admin-customer-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .admin-customers-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .admin-customers-refresh {
+    width: 100%;
+  }
+
+  .admin-customer-card {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .admin-customer-actions {
+    width: 100%;
+  }
+
+  .admin-customer-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,408 @@
+
+.recommendations-page {
+  min-height: calc(100vh - 76px);
+  padding: 45px 0 110px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.recommendations-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 32px;
+
+  margin-bottom: 38px;
+}
+
+.recommendations-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  color: var(--primary-light);
+
+  font-size: 0.67rem;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.recommendations-header h1 {
+  font-size:
+    clamp(3rem, 6vw, 5.5rem);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.065em;
+}
+
+.recommendations-header p {
+  max-width: 560px;
+
+  margin-top: 15px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.85rem;
+
+  line-height: 1.7;
+}
+
+.recommendations-shop-link {
+  min-height: 45px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 17px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-size: 0.77rem;
+  font-weight: 700;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.recommendations-shop-link:hover {
+  transform: translateY(-2px);
+
+  border-color:
+    rgba(139, 92, 246, 0.3);
+
+  background: var(--surface-strong);
+}
+
+
+/* =========================
+   META
+========================= */
+
+.recommendations-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 18px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+}
+
+.recommendations-meta strong {
+  color: var(--text);
+
+  font-size: 0.72rem;
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.recommendations-error {
+  margin-bottom: 22px;
+
+  padding: 13px 15px;
+
+  border: 1px solid
+    rgba(251, 113, 133, 0.2);
+
+  border-radius: 12px;
+
+  background:
+    rgba(251, 113, 133, 0.07);
+
+  color: var(--danger);
+
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+
+/* =========================
+   LOADING / ERROR STATE
+========================= */
+
+.recommendations-state {
+  min-height: 650px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding-top: 30px;
+  padding-bottom: 30px;
+
+  text-align: center;
+}
+
+.recommendations-state-icon {
+  width: 64px;
+  height: 64px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 20px;
+
+  border: 1px solid
+    rgba(139, 92, 246, 0.22);
+
+  border-radius: 19px;
+
+  background:
+    rgba(139, 92, 246, 0.09);
+
+  color: var(--primary-light);
+}
+
+.recommendations-state h1 {
+  max-width: 650px;
+
+  font-size:
+    clamp(2.6rem, 6vw, 4.5rem);
+
+  line-height: 1;
+
+  letter-spacing: -0.055em;
+}
+
+.recommendations-state p {
+  max-width: 500px;
+
+  margin-top: 14px;
+
+  color: var(--text-secondary);
+
+  line-height: 1.65;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.recommendations-empty {
+  min-height: 480px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  position: relative;
+
+  padding: 40px;
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-xl);
+
+  background:
+    radial-gradient(
+      circle at 50% 15%,
+      rgba(139, 92, 246, 0.14),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(34, 211, 238, 0.05),
+      transparent 30%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.018)
+    );
+
+  text-align: center;
+
+  box-shadow:
+    0 25px 80px
+    rgba(0, 0, 0, 0.1);
+}
+
+.recommendations-empty-icon {
+  width: 68px;
+  height: 68px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 20px;
+
+  border: 1px solid
+    rgba(139, 92, 246, 0.24);
+
+  border-radius: 21px;
+
+  background:
+    rgba(139, 92, 246, 0.1);
+
+  color: var(--primary-light);
+
+  box-shadow:
+    0 20px 60px
+    rgba(139, 92, 246, 0.12);
+}
+
+.recommendations-empty >
+span:not(.recommendations-empty-icon) {
+  color: var(--primary-light);
+
+  font-size: 0.62rem;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+}
+
+.recommendations-empty h2 {
+  margin-top: 12px;
+
+  font-size:
+    clamp(2.6rem, 6vw, 4.4rem);
+
+  line-height: 1;
+
+  letter-spacing: -0.055em;
+}
+
+.recommendations-empty p {
+  max-width: 450px;
+
+  margin-top: 15px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.81rem;
+
+  line-height: 1.7;
+}
+
+
+/* =========================
+   ACTION BUTTON
+========================= */
+
+.recommendations-action {
+  min-height: 46px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 24px;
+
+  padding: 0 18px;
+
+  border: 0;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      #6366f1
+    );
+
+  color: white;
+
+  font-size: 0.77rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 17px 48px
+    rgba(99, 102, 241, 0.18);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.recommendations-action:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 22px 58px
+    rgba(99, 102, 241, 0.27);
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 720px) {
+  .recommendations-page {
+    padding-top: 30px;
+  }
+
+  .recommendations-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .recommendations-shop-link {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .recommendations-page {
+    padding-bottom: 80px;
+  }
+
+  .recommendations-header h1 {
+    font-size:
+      clamp(2.8rem, 15vw, 4rem);
+  }
+
+  .recommendations-empty {
+    min-height: 420px;
+
+    padding: 28px 20px;
+
+    border-radius: 18px;
+  }
+
+  .recommendations-meta {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 5px;
+  }
+}

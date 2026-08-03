@@ -1,0 +1,344 @@
+
+.home-page {
+  min-height: calc(100vh - 76px);
+}
+
+.home-hero {
+  min-height: calc(100vh - 76px);
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(420px, 1.1fr);
+
+  align-items: center;
+  gap: 60px;
+
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+
+  max-width: 680px;
+}
+
+.hero-kicker {
+  width: fit-content;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 24px;
+
+  padding: 8px 12px;
+
+  border: 1px solid
+    rgba(139, 92, 246, 0.22);
+
+  border-radius: 999px;
+
+  background:
+    rgba(139, 92, 246, 0.08);
+
+  color: var(--primary-light);
+
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  letter-spacing: 0.04em;
+}
+
+.hero-copy h1 {
+  font-size:
+    clamp(3.5rem, 7vw, 7.3rem);
+
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+}
+
+.hero-copy h1 span {
+  display: block;
+
+  background:
+    linear-gradient(
+      90deg,
+      #a78bfa,
+      #67e8f9
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+.hero-copy > p {
+  max-width: 570px;
+
+  margin-top: 30px;
+
+  color: var(--text-secondary);
+
+  font-size:
+    clamp(1rem, 1.4vw, 1.14rem);
+
+  line-height: 1.75;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 38px;
+}
+
+.hero-primary,
+.hero-secondary {
+  min-height: 52px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 0 20px;
+
+  border-radius: 15px;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.hero-primary {
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      #6366f1
+    );
+
+  box-shadow:
+    0 18px 45px
+    rgba(99, 102, 241, 0.2);
+}
+
+.hero-secondary {
+  border: 1px solid var(--border);
+
+  background: var(--surface);
+
+  color: var(--text-secondary);
+}
+
+/* CSS spatial scene */
+
+.hero-scene {
+  position: relative;
+
+  min-height: 600px;
+
+  display: grid;
+  place-items: center;
+
+  perspective: 1100px;
+}
+
+.scene-sphere {
+  position: relative;
+  z-index: 3;
+
+  width: min(24vw, 330px);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 30% 22%,
+      #ddd6fe 0%,
+      #8b5cf6 19%,
+      #4338ca 48%,
+      #111827 78%
+    );
+
+  box-shadow:
+    -35px 40px 90px
+      rgba(0, 0, 0, 0.55),
+    0 0 100px
+      rgba(139, 92, 246, 0.25);
+
+  transform:
+    rotateY(-18deg)
+    rotateX(8deg);
+}
+
+.scene-sphere::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 8%;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.13);
+
+  border-radius: 50%;
+}
+
+.scene-sphere span {
+  font-family: var(--font-display);
+
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+.scene-orbit {
+  position: absolute;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.11);
+
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: min(36vw, 500px);
+  aspect-ratio: 1;
+
+  transform:
+    rotateX(70deg)
+    rotateZ(-15deg);
+}
+
+.orbit-two {
+  width: min(30vw, 420px);
+  aspect-ratio: 1;
+
+  transform:
+    rotateY(72deg)
+    rotateZ(20deg);
+
+  border-color:
+    rgba(103, 232, 249, 0.15);
+}
+
+.floating-card {
+  position: absolute;
+  z-index: 4;
+
+  padding: 13px 16px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 14px;
+
+  background:
+    rgba(12, 14, 21, 0.65);
+
+  backdrop-filter: blur(18px);
+
+  color: var(--text-secondary);
+
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+
+  box-shadow: var(--shadow);
+}
+
+.card-one {
+  top: 23%;
+  right: 4%;
+
+  transform:
+    rotateY(-12deg)
+    rotateZ(4deg);
+}
+
+.card-two {
+  bottom: 22%;
+  left: 4%;
+
+  transform:
+    rotateY(12deg)
+    rotateZ(-4deg);
+}
+
+@media (max-width: 1000px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+
+    padding-top: 90px;
+  }
+
+  .hero-copy {
+    max-width: 780px;
+  }
+
+  .hero-scene {
+    min-height: 470px;
+  }
+
+  .scene-sphere {
+    width: min(50vw, 300px);
+  }
+
+  .orbit-one {
+    width: min(70vw, 460px);
+  }
+
+  .orbit-two {
+    width: min(60vw, 390px);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-page {
+    min-height: auto;
+  }
+
+  .home-hero {
+    min-height: auto;
+
+    gap: 25px;
+
+    padding-top: 65px;
+    padding-bottom: 55px;
+  }
+
+  .hero-copy h1 {
+    font-size:
+      clamp(3.2rem, 16vw, 5.2rem);
+  }
+
+  .hero-actions {
+    display: grid;
+  }
+
+  .hero-primary,
+  .hero-secondary {
+    width: 100%;
+  }
+
+  .hero-scene {
+    min-height: 370px;
+  }
+
+  .scene-sphere {
+    width: min(62vw, 240px);
+  }
+
+  .floating-card {
+    display: none;
+  }
+}

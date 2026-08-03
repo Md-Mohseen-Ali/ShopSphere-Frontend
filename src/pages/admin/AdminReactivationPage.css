@@ -1,0 +1,448 @@
+
+.admin-reactivation-page {
+  width: 100%;
+}
+
+
+/* HEADER */
+
+.admin-reactivation-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-bottom: 30px;
+}
+
+.admin-reactivation-header > div > span {
+  color: var(--primary-light);
+
+  font-size: 0.6rem;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.admin-reactivation-header h1 {
+  margin: 8px 0 0;
+
+  font-family: var(--font-display);
+
+  font-size:
+    clamp(2.7rem, 6vw, 5rem);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.055em;
+}
+
+.admin-reactivation-header p {
+  margin-top: 14px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.78rem;
+}
+
+
+/* REFRESH */
+
+.admin-reactivation-refresh {
+  min-height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--surface);
+
+  color: var(--text);
+
+  font-size: 0.7rem;
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+.admin-reactivation-refresh:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.55;
+}
+
+
+/* MESSAGES */
+
+.admin-reactivation-success,
+.admin-reactivation-error {
+  margin-bottom: 18px;
+
+  padding: 12px 14px;
+
+  border-radius: 10px;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.admin-reactivation-success {
+  border:
+    1px solid
+    rgba(34, 197, 94, 0.25);
+
+  background:
+    rgba(34, 197, 94, 0.07);
+
+  color: #22c55e;
+}
+
+.admin-reactivation-error {
+  border:
+    1px solid
+    rgba(239, 68, 68, 0.25);
+
+  background:
+    rgba(239, 68, 68, 0.07);
+
+  color: #ef4444;
+}
+
+
+/* LIST */
+
+.admin-reactivation-list {
+  display: grid;
+
+  gap: 15px;
+}
+
+
+/* CARD */
+
+.admin-reactivation-card {
+  padding: 21px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+}
+
+.admin-reactivation-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.admin-reactivation-top > div > span {
+  color: var(--primary-light);
+
+  font-size: 0.58rem;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+}
+
+.admin-reactivation-top h2 {
+  margin: 6px 0 0;
+
+  font-family: var(--font-display);
+
+  font-size: 1.15rem;
+}
+
+.admin-reactivation-status {
+  padding: 6px 10px;
+
+  border:
+    1px solid
+    rgba(245, 158, 11, 0.25);
+
+  border-radius: 999px;
+
+  background:
+    rgba(245, 158, 11, 0.08);
+
+  color: #f59e0b;
+
+  font-size: 0.61rem;
+  font-weight: 800;
+}
+
+
+/* DETAILS */
+
+.admin-reactivation-details {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+
+  margin-top: 18px;
+}
+
+.admin-reactivation-details > div {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 11px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.admin-reactivation-details span {
+  color: var(--text-secondary);
+
+  font-size: 0.61rem;
+}
+
+.admin-reactivation-details strong {
+  overflow: hidden;
+
+  font-size: 0.68rem;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+}
+
+
+/* REASON */
+
+.admin-reactivation-reason {
+  margin-top: 18px;
+
+  padding: 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.admin-reactivation-reason span {
+  color: var(--text-secondary);
+
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.admin-reactivation-reason p {
+  margin: 7px 0 0;
+
+  color: var(--text);
+
+  font-size: 0.72rem;
+
+  line-height: 1.6;
+}
+
+
+/* REMARK */
+
+.admin-reactivation-remark {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+
+  margin-top: 18px;
+}
+
+.admin-reactivation-remark > span {
+  color: var(--text-secondary);
+
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.admin-reactivation-remark textarea {
+  width: 100%;
+
+  min-height: 80px;
+
+  padding: 11px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  outline: none;
+
+  resize: vertical;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font: inherit;
+}
+
+.admin-reactivation-remark textarea:focus {
+  border-color:
+    rgba(139, 92, 246, 0.5);
+}
+
+.admin-reactivation-remark small {
+  align-self: flex-end;
+
+  color: var(--text-secondary);
+
+  font-size: 0.6rem;
+}
+
+
+/* ACTIONS */
+
+.admin-reactivation-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 9px;
+
+  margin-top: 16px;
+}
+
+.admin-reactivation-reject,
+.admin-reactivation-approve {
+  min-height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 0 14px;
+
+  border-radius: 9px;
+
+  font-size: 0.68rem;
+  font-weight: 750;
+
+  cursor: pointer;
+}
+
+.admin-reactivation-reject {
+  border:
+    1px solid
+    rgba(239, 68, 68, 0.3);
+
+  background:
+    rgba(239, 68, 68, 0.08);
+
+  color: #ef4444;
+}
+
+.admin-reactivation-approve {
+  border:
+    1px solid
+    rgba(34, 197, 94, 0.3);
+
+  background:
+    rgba(34, 197, 94, 0.08);
+
+  color: #22c55e;
+}
+
+.admin-reactivation-reject:disabled,
+.admin-reactivation-approve:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.5;
+}
+
+
+/* EMPTY */
+
+.admin-reactivation-empty {
+  min-height: 230px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding: 30px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+
+  color: var(--text-secondary);
+
+  text-align: center;
+}
+
+.admin-reactivation-empty strong {
+  color: var(--text);
+
+  font-size: 0.8rem;
+}
+
+.admin-reactivation-empty span {
+  max-width: 400px;
+
+  font-size: 0.68rem;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .admin-reactivation-details {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .admin-reactivation-header {
+    align-items: stretch;
+
+    flex-direction: column;
+  }
+
+  .admin-reactivation-refresh {
+    width: 100%;
+  }
+
+  .admin-reactivation-details {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-reactivation-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-reactivation-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,242 @@
+
+.admin-dashboard {
+  width: 100%;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.admin-dashboard-header {
+  margin-bottom: 38px;
+}
+
+.admin-dashboard-header > div > span {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--primary-light);
+
+  font-size: 0.62rem;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.admin-dashboard-header h1 {
+  margin: 0;
+
+  font-family: var(--font-display);
+
+  font-size:
+    clamp(2.8rem, 6vw, 5rem);
+
+  line-height: 0.95;
+
+  letter-spacing: -0.055em;
+}
+
+.admin-dashboard-header p {
+  max-width: 620px;
+
+  margin-top: 15px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.82rem;
+
+  line-height: 1.7;
+}
+
+.admin-dashboard-header p strong {
+  color: var(--text);
+}
+
+
+/* =========================
+   DASHBOARD GRID
+========================= */
+
+.admin-dashboard-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+
+/* =========================
+   MANAGEMENT CARD
+========================= */
+
+.admin-dashboard-card {
+  position: relative;
+
+  min-height: 220px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.04),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  color: var(--text);
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.admin-dashboard-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  top: -80px;
+  right: -70px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(139, 92, 246, 0.08);
+
+  pointer-events: none;
+}
+
+.admin-dashboard-card:hover {
+  transform: translateY(-3px);
+
+  border-color:
+    rgba(139, 92, 246, 0.27);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(139, 92, 246, 0.065),
+      rgba(255, 255, 255, 0.02)
+    );
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.admin-dashboard-card-icon {
+  width: 45px;
+  height: 45px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 25px;
+
+  border: 1px solid
+    rgba(139, 92, 246, 0.2);
+
+  border-radius: 13px;
+
+  background:
+    rgba(139, 92, 246, 0.09);
+
+  color: var(--primary-light);
+}
+
+
+/* =========================
+   CARD CONTENT
+========================= */
+
+.admin-dashboard-card h2 {
+  margin: 0;
+
+  font-family: var(--font-display);
+
+  font-size: 1.2rem;
+
+  letter-spacing: -0.025em;
+}
+
+.admin-dashboard-card p {
+  max-width: 430px;
+
+  margin-top: 9px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.75rem;
+
+  line-height: 1.65;
+}
+
+
+/* =========================
+   OPEN LINK
+========================= */
+
+.admin-dashboard-open {
+  margin-top: auto;
+  padding-top: 22px;
+
+  color: var(--primary-light);
+
+  font-size: 0.7rem;
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+
+  transition:
+    transform 180ms ease;
+}
+
+.admin-dashboard-card:hover
+.admin-dashboard-open {
+  transform: translateX(4px);
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 760px) {
+  .admin-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dashboard-card {
+    min-height: 200px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .admin-dashboard-header {
+    margin-bottom: 28px;
+  }
+
+  .admin-dashboard-card {
+    padding: 20px;
+
+    border-radius: 15px;
+  }
+}
