@@ -1,25 +1,41 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
+
 import {
   Eye,
   EyeOff,
   UserPlus,
 } from "lucide-react";
 
-import { registerRequest } from "../../api/authApi";
-import { getApiError } from "../../utils/getApiError";
+import {
+  registerRequest,
+} from "../../api/authApi";
+
+import {
+  getApiError,
+} from "../../utils/getApiError";
 
 import "./RegisterPage.css";
 
 function RegisterPage() {
+
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
+
     fullName: "",
+
     email: "",
+
     phoneNumber: "",
+
     password: "",
+
     confirmPassword: "",
+
   });
 
   const [showPassword, setShowPassword] =
@@ -39,18 +55,32 @@ function RegisterPage() {
   const [success, setSuccess] =
     useState("");
 
+    const [acceptedTerms, setAcceptedTerms] =
+  useState(false);
+
   const handleChange = (event) => {
-    const { name, value } = event.target;
+
+    const {
+      name,
+      value,
+    } = event.target;
 
     setForm((current) => ({
+
       ...current,
+
       [name]: value,
+
     }));
 
     setError("");
+
+    setSuccess("");
+
   };
 
   const validate = () => {
+
     if (!form.fullName.trim()) {
       return "Full name is required";
     }
@@ -61,6 +91,14 @@ function RegisterPage() {
 
     if (!form.phoneNumber.trim()) {
       return "Phone number is required";
+    }
+
+    if (
+      !/^[6-9]\d{9}$/.test(
+        form.phoneNumber
+      )
+    ) {
+      return "Enter a valid 10-digit mobile number";
     }
 
     if (!form.password) {
@@ -82,32 +120,56 @@ function RegisterPage() {
       return "Passwords do not match";
     }
 
+
+    if (!acceptedTerms) {
+  return "Please accept the Terms & Conditions.";
+}
     return null;
+
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (
+    event
+  ) => {
+
     event.preventDefault();
 
-    const validation = validate();
+    const validation =
+      validate();
 
     if (validation) {
+
       setError(validation);
+
       return;
+
     }
 
     try {
+
       setLoading(true);
+
       setError("");
+
       setSuccess("");
 
       await registerRequest({
-        fullName: form.fullName.trim(),
-        email: form.email.trim(),
+
+        fullName:
+          form.fullName.trim(),
+
+        email:
+          form.email.trim(),
+
         phoneNumber:
           form.phoneNumber.trim(),
-        password: form.password,
+
+        password:
+          form.password,
+
         confirmPassword:
           form.confirmPassword,
+
       });
 
       setSuccess(
@@ -115,226 +177,338 @@ function RegisterPage() {
       );
 
       setTimeout(() => {
+
         navigate("/login", {
           replace: true,
         });
-      }, 1500);
+
+      }, 1800);
+
     } catch (error) {
+
       setError(
         getApiError(
           error,
           "Registration failed"
         )
       );
+
     } finally {
+
       setLoading(false);
+
     }
+
   };
 
   return (
-    <main className="register-page">
+        <main className="login-page">
 
-      <section className="register-panel">
+      <section className="login-panel">
 
-        <div className="register-brand">
-          <span className="register-brand-mark">
+        <div className="login-brand">
+
+          <span className="login-brand-mark">
             S
           </span>
 
-          <span>ShopSphere AI</span>
+          <span>
+            ShopSphere AI
+          </span>
+
         </div>
 
-        <div className="register-heading">
+        <div className="login-heading">
 
-          <span className="register-eyebrow">
+          <span className="login-eyebrow">
             CREATE ACCOUNT
           </span>
 
-          <h1>
-            Join ShopSphere.
-          </h1>
-
+        <h1>
+  Create your account.
+</h1>
           <p>
-            Create your customer account
-            and start shopping smarter.
+           Create your ShopSphere account to
+discover products, receive AI-powered
+recommendations, track orders, and
+enjoy a seamless shopping experience.
           </p>
 
         </div>
 
         <form
-          className="register-form"
+          className="login-form"
           onSubmit={handleSubmit}
         >
+          <div className="register-row">
 
-          <label className="form-field">
-            <span>Full Name</span>
+  <label className="form-field">
 
-            <input
-              type="text"
-              name="fullName"
-              value={form.fullName}
-              onChange={handleChange}
-              placeholder="John Doe"
-            />
-          </label>
+    <span>
+      Full Name
+    </span>
 
-          <label className="form-field">
-            <span>Email</span>
+    <input
+      type="text"
+      name="fullName"
+      value={form.fullName}
+      onChange={handleChange}
+      placeholder="John Doe"
+      autoComplete="name"
+    />
 
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="john@example.com"
-            />
-          </label>
+  </label>
 
-          <label className="form-field">
-            <span>Phone Number</span>
+  <label className="form-field">
 
-            <input
-              type="text"
-              name="phoneNumber"
-              value={form.phoneNumber}
-              onChange={handleChange}
-              placeholder="9876543210"
-            />
-          </label>
+    <span>
+      Phone Number
+    </span>
 
-          <label className="form-field">
+    <input
+      type="text"
+      name="phoneNumber"
+      value={form.phoneNumber}
+      onChange={handleChange}
+      placeholder="9876543210"
+      autoComplete="tel"
+    />
 
-            <span>Password</span>
+  </label>
 
-            <div className="password-field">
+</div>
 
-              <input
-                type={
-                  showPassword
-                    ? "text"
-                    : "password"
-                }
-                name="password"
-                value={form.password}
-                onChange={handleChange}
-              />
+<label className="form-field">
 
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() =>
-                  setShowPassword(
-                    (current) => !current
-                  )
-                }
-              >
-                {showPassword ? (
-                  <EyeOff size={18} />
-                ) : (
-                  <Eye size={18} />
-                )}
-              </button>
+  <span>
+    Email Address
+  </span>
 
-            </div>
+  <input
+    type="email"
+    name="email"
+    value={form.email}
+    onChange={handleChange}
+    placeholder="you@example.com"
+    autoComplete="email"
+  />
 
-          </label>
+</label>
 
-          <label className="form-field">
+         <div className="register-row">
 
-            <span>
-              Confirm Password
-            </span>
+  <label className="form-field">
 
-            <div className="password-field">
+    <span>
+      Password
+    </span>
 
-              <input
-                type={
-                  showConfirmPassword
-                    ? "text"
-                    : "password"
-                }
-                name="confirmPassword"
-                value={
-                  form.confirmPassword
-                }
-                onChange={handleChange}
-              />
+    <div className="password-field">
 
-              <button
-                type="button"
-                className="password-toggle"
-                onClick={() =>
-                  setShowConfirmPassword(
-                    (current) => !current
-                  )
-                }
-              >
-                {showConfirmPassword ? (
-                  <EyeOff size={18} />
-                ) : (
-                  <Eye size={18} />
-                )}
-              </button>
+      <input
+        type={
+          showPassword
+            ? "text"
+            : "password"
+        }
+        name="password"
+        value={form.password}
+        onChange={handleChange}
+        placeholder="Create a password"
+        autoComplete="new-password"
+      />
 
-            </div>
+      <button
+        type="button"
+        className="password-toggle"
+        onClick={() =>
+          setShowPassword(
+            (current) => !current
+          )
+        }
+        aria-label={
+          showPassword
+            ? "Hide password"
+            : "Show password"
+        }
+      >
+        {showPassword ? (
+          <EyeOff size={19} />
+        ) : (
+          <Eye size={19} />
+        )}
+      </button>
 
-          </label>
+    </div>
 
-          {error && (
-            <div className="register-error">
-              {error}
-            </div>
-          )}
+  </label>
 
-          {success && (
-            <div className="register-success">
-              {success}
-            </div>
-          )}
+  <label className="form-field">
 
-          <button
-            className="register-submit"
-            disabled={loading}
-          >
+    <span>
+      Confirm Password
+    </span>
 
-            <span>
-              {loading
-                ? "Creating Account..."
-                : "Create Account"}
-            </span>
+    <div className="password-field">
 
-            {!loading && (
-              <UserPlus size={18} />
-            )}
+      <input
+        type={
+          showConfirmPassword
+            ? "text"
+            : "password"
+        }
+        name="confirmPassword"
+        value={form.confirmPassword}
+        onChange={handleChange}
+        placeholder="Confirm password"
+        autoComplete="new-password"
+      />
 
-          </button>
+      <button
+        type="button"
+        className="password-toggle"
+        onClick={() =>
+          setShowConfirmPassword(
+            (current) => !current
+          )
+        }
+        aria-label={
+          showConfirmPassword
+            ? "Hide password"
+            : "Show password"
+        }
+      >
+        {showConfirmPassword ? (
+          <EyeOff size={19} />
+        ) : (
+          <Eye size={19} />
+        )}
+      </button>
 
-          <p className="register-footer">
+    </div>
 
-            Already have an account?
+  </label>
 
-            <Link to="/login">
-              Sign In
-            </Link>
+</div>
 
-          </p>
+{error && (
+  <div
+    className="login-error"
+    role="alert"
+  >
+    {error}
+  </div>
+)}
 
-        </form>
+{success && (
+  <div
+    className="register-success"
+    role="alert"
+  >
+    {success}
+  </div>
+)}
+
+<label className="terms-checkbox">
+
+  <input
+    type="checkbox"
+    checked={acceptedTerms}
+    onChange={(event) =>
+      setAcceptedTerms(event.target.checked)
+    }
+  />
+
+  <span>
+    I agree to the{" "}
+
+    <a
+      href="#"
+      onClick={(event) =>
+        event.preventDefault()
+      }
+    >
+      Terms & Conditions
+    </a>
+
+    {" "}and{" "}
+
+    <a
+      href="#"
+      onClick={(event) =>
+        event.preventDefault()
+      }
+    >
+      Privacy Policy
+    </a>
+
+  </span>
+
+</label>
+
+<button
+  className="login-submit"
+  type="submit"
+  disabled={loading}
+>
+
+  <span>
+    {loading
+      ? "Creating Account..."
+      : "Create Account"}
+  </span>
+
+  {!loading && (
+    <UserPlus size={19} />
+  )}
+
+</button>
+
+<p className="login-register-link">
+
+  Already have an account?
+
+  <Link to="/login">
+    Sign In
+  </Link>
+
+</p>
+
+</form>
+        
 
       </section>
 
-      <section className="register-visual">
+      <section
+        className="login-visual"
+        aria-hidden="true"
+      >
+
+        <div className="sphere sphere-one" />
+
+        <div className="sphere sphere-two" />
+
+        <div className="visual-orbit">
+
+          <div className="visual-core">
+
+            <span>
+              AI
+            </span>
+
+          </div>
+
+        </div>
 
         <div className="visual-copy">
 
           <span>
-            SHOPSPHERE AI
+            SHOPSPHERE INTELLIGENCE
           </span>
 
           <h2>
-            Your intelligent
-            shopping experience
-            begins here.
+            Your shopping journey
+starts here.
           </h2>
 
         </div>
@@ -342,7 +516,9 @@ function RegisterPage() {
       </section>
 
     </main>
+
   );
+
 }
 
 export default RegisterPage;
