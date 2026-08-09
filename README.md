@@ -114,7 +114,6 @@ npm run build
 The backend source code is available here:
 
 https://github.com/Md-Mohseen-Ali/shopsphere-Backend
-
 ---
 
 ## 👨‍💻 Developer
