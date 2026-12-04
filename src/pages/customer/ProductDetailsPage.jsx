@@ -765,6 +765,10 @@ function ProductDetailsPage() {
               <img
                 src={product.imageUrl}
                 alt={product.name}
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = "/product-placeholder.svg";
+                }}
               />
             ) : (
               <div className="detail-image-placeholder">
