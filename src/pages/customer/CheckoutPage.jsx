@@ -297,7 +297,13 @@ function CheckoutPage() {
        * Backend has now cleared the cart.
        * Synchronize the navbar/cart state.
        */
-      await refreshCart();
+      try {
+        await refreshCart();
+      } catch (refreshError) {
+        // The order already exists. A cart refresh failure must not
+        // prevent the customer from reaching its payment page.
+        console.error("Order was placed, but cart refresh failed:", refreshError);
+      }
 
       /*
        * Continue to payment for this exact

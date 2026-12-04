@@ -3,6 +3,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useState,
 } from "react";
 
@@ -43,6 +44,12 @@ export function CartProvider({ children }) {
   const isCustomer =
     isAuthenticated &&
     user?.role === "CUSTOMER";
+
+  // Never carry a previous customer's cart into a new session.
+  useEffect(() => {
+    setCart(EMPTY_CART);
+    setError("");
+  }, [user?.userId, isCustomer]);
 
   const refreshCart = useCallback(
     async () => {
