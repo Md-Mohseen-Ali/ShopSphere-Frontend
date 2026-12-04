@@ -146,6 +146,11 @@ function CartPage() {
     return (
       <main className="cart-page">
         <section className="app-container empty-cart">
+          {error && (
+            <div className="cart-error" role="alert">
+              {error}
+            </div>
+          )}
           <div className="empty-cart-icon">
             <ShoppingBag size={32} />
           </div>
@@ -243,6 +248,10 @@ function CartPage() {
                       <img
                         src={item.imageUrl}
                         alt={item.productName}
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = "/product-placeholder.svg";
+                        }}
                       />
                     ) : (
                       <span>
