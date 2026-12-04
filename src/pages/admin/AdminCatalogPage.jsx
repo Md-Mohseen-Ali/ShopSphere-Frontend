@@ -99,6 +99,7 @@ function AdminCatalogPage() {
     name: "",
     sku: "",
     description: "",
+    imageUrl: "",
     price: "",
     stockQuantity: "",
     categoryId: "",
@@ -156,6 +157,7 @@ function AdminCatalogPage() {
     name: "",
     sku: "",
     description: "",
+    imageUrl: "",
     price: "",
     stockQuantity: "",
     categoryId: "",
@@ -378,6 +380,7 @@ const [
 
         description:
           productForm.description.trim(),
+        imageUrl: productForm.imageUrl.trim() || null,
 
         price:
           Number(
@@ -403,6 +406,7 @@ const [
         name: "",
         sku: "",
         description: "",
+        imageUrl: "",
         price: "",
         stockQuantity: "",
         categoryId: "",
@@ -456,6 +460,8 @@ const [
 
       description:
         product.description ?? "",
+      imageUrl:
+        product.imageUrl ?? "",
 
       price:
         product.price ?? "",
@@ -487,6 +493,7 @@ const [
       name: "",
       sku: "",
       description: "",
+      imageUrl: "",
       price: "",
       stockQuantity: "",
       categoryId: "",
@@ -551,6 +558,7 @@ const [
 
         description:
           editForm.description.trim(),
+        imageUrl: editForm.imageUrl.trim() || null,
 
         price:
           Number(
@@ -1023,6 +1031,18 @@ const handleDeactivateProduct = async (
 
               </label>
 
+              <label>
+                <span>Product image URL</span>
+                <input
+                  type="url"
+                  name="imageUrl"
+                  value={productForm.imageUrl}
+                  onChange={handleProductChange}
+                  placeholder="https://example.com/product.webp"
+                />
+                <small>Use a direct HTTPS image URL. Leave blank to show the placeholder.</small>
+              </label>
+
 
               <div className="admin-product-form-row">
 
@@ -1326,6 +1346,18 @@ const handleDeactivateProduct = async (
                             rows="4"
                           />
 
+                        </label>
+
+                        <label>
+                          <span>Product image URL</span>
+                          <input
+                            type="url"
+                            name="imageUrl"
+                            value={editForm.imageUrl}
+                            onChange={handleEditChange}
+                            placeholder="https://example.com/product.webp"
+                          />
+                          <small>Use a direct HTTPS image URL. Leave blank to remove the image.</small>
                         </label>
 
 
