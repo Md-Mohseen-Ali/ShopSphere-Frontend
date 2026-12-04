@@ -141,9 +141,11 @@ function StorefrontNavbar() {
           </NavLink>
 
 
-          <NavLink to="/recommendations">
-            For You
-          </NavLink>
+          {isAuthenticated && user?.role === "CUSTOMER" && (
+            <NavLink to="/recommendations">
+              For You
+            </NavLink>
+          )}
 
         </nav>
 
@@ -323,14 +325,14 @@ function StorefrontNavbar() {
             </NavLink>
 
 
-            <NavLink
-              to="/recommendations"
-              onClick={closeMenu}
-            >
-
-              For You
-
-            </NavLink>
+            {isAuthenticated && user?.role === "CUSTOMER" && (
+              <NavLink
+                to="/recommendations"
+                onClick={closeMenu}
+              >
+                For You
+              </NavLink>
+            )}
 
 
             <NavLink
