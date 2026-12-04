@@ -6,9 +6,17 @@ import {
 } from "../utils/authStorage";
 
 
+const configuredApiBaseUrl =
+  import.meta.env.VITE_API_BASE_URL?.trim();
+
+if (!configuredApiBaseUrl && import.meta.env.PROD) {
+  throw new Error(
+    "VITE_API_BASE_URL must be configured for production builds."
+  );
+}
+
 const apiClient = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_BASE_URL,
+  baseURL: configuredApiBaseUrl || "http://localhost:8080",
 
   headers: {
     "Content-Type": "application/json",
