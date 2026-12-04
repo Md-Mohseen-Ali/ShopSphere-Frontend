@@ -298,6 +298,10 @@ function WishlistPage() {
                           item.productName ??
                           "Product"
                         }
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = "/product-placeholder.svg";
+                        }}
                       />
                     ) : (
                       <div className="wishlist-placeholder">
