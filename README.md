@@ -81,6 +81,17 @@ git clone https://github.com/Md-Mohseen-Ali/ShopSphere-Frontend.git
 cd ShopSphere-AI-Frontend
 ```
 
+### Configure the API URL
+
+Copy the example environment file and set the backend URL:
+
+```bash
+cp .env.example .env
+```
+
+For local development, the default example points to `http://localhost:8080`.
+For a deployed frontend, configure `VITE_API_BASE_URL` in the hosting platform with the deployed backend URL.
+
 ### Install dependencies
 
 ```bash
