@@ -62,12 +62,6 @@ function App() {
           element={<ProductDetailsPage />}
         />
 
-        <Route
-          path="/recommendations"
-          element={<RecommendationsPage />}
-        />
-
-
         {/* =========================
             CUSTOMER ONLY
         ========================= */}
@@ -85,6 +79,11 @@ function App() {
           <Route
             path="/account"
             element={<AccountPage />}
+          />
+
+          <Route
+            path="/recommendations"
+            element={<RecommendationsPage />}
           />
 
           <Route
